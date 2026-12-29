@@ -1,4 +1,5 @@
 import express from 'express'
+import cors from 'cors'
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
@@ -15,11 +16,20 @@ const DATA_FILE = path.join(DATA_DIR, 'budgets.json');
 const TMP_FILE = DATA_FILE + '.tmp';
 await mkdir(DATA_DIR, { recursive: true });
 
-// the built React app (client/dist), served in production
-const CLIENT_DIST = path.join(here, '..', 'client', 'dist');
+// CLIENT_ORIGIN: the address(es) of the static site allowed to call this API,
+// comma-separated, e.g. https://budgets-client.onrender.com
+// Not set = any site may call it (fine locally, where Vite's proxy is used anyway)
+const allowedOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/$/, ''))           // tolerate a trailing slash
+  .filter(Boolean);
 
 const app = express();
+app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true }));
 app.use(express.json({ limit: '1mb' }));
+
+// health check for Render, and a quick "is it awake?" check in the browser
+app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 // GET /api/budgets -> the saved array ([] if nothing saved yet)
 app.get('/api/budgets', async (req, res) => {
@@ -50,10 +60,7 @@ app.put('/api/budgets', async (req, res) => {
   }
 });
 
-// everything that isn't /api: the React page and its assets
-app.use(express.static(CLIENT_DIST));
-app.use((req, res) => res.sendFile(path.join(CLIENT_DIST, 'index.html')));
-
 app.listen(PORT, () => {
-  console.log(`Budgets app on http://localhost:${PORT} -> ${DATA_FILE}`);
+  console.log(`Budgets API on http://localhost:${PORT} -> ${DATA_FILE}`);
+  console.log(`Allowed origins: ${allowedOrigins.length ? allowedOrigins.join(', ') : 'any'}`);
 });

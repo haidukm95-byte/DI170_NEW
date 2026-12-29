@@ -3,7 +3,11 @@ import './App.css'
 import Budget from './Budget'
 import { HISTORY_LIMIT, round2 } from './budgetUtils'
 
-const API = '/api/budgets';
+// VITE_API_URL: the server's address, set on Render at build time,
+// e.g. https://budgets-api.onrender.com
+// Locally it's empty, so '/api/budgets' goes through Vite's proxy to port 3001
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API = `${API_BASE}/api/budgets`;
 
 function App() {
   // [{ id, name, currency, balance, history: [{ id, value, note, date }] }]
@@ -28,7 +32,9 @@ function App() {
         setBudgets(data);
         setLoaded(true);
       })
-      .catch(() => setSaveError('Cannot reach the server. Start it with "npm run dev" in the server folder, then reload.'));
+      .catch(() => setSaveError(API_BASE
+        ? 'Cannot reach the server. Wait a minute and reload the page.'
+        : 'Cannot reach the server. Start it with "npm run dev" in the server folder, then reload.'));
   }, []);
 
   // --- save budgets.json after every change ---
@@ -134,6 +140,9 @@ function App() {
       </div>
 
       <div className="main">
+        {!loaded && !saveError && (
+          <p className="empty">Loading budgets… (a sleeping free server can take up to a minute to wake)</p>
+        )}
         {loaded && budgets.length === 0 && (
           <p className="empty">No budgets yet. Click "Add new budget" to start.</p>
         )}
