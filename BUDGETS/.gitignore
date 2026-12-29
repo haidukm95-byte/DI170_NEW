@@ -1,4 +1,7 @@
 node_modules/
+# the repo-root .gitignore skips lock files; keep them here so Render
+# installs exactly the versions tested locally
+!package-lock.json
 client/dist/
 # real financial data: keep it out of git
 server/budgets.json
