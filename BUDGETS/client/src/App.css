@@ -1,0 +1,238 @@
+/* ---------- layout ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.top h1 {
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 24px;
+  text-align: left;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* ---------- shared controls ---------- */
+.top button,
+.budget button {
+  font: inherit;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.top button:hover:not(:disabled),
+.budget button:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.budget button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.top input,
+.budget input {
+  font: inherit;
+  font-size: 15px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.budget-add {
+  background: var(--accent-bg) !important;
+  color: var(--accent) !important;
+}
+
+/* ---------- add-budget form ---------- */
+.budget-add-container {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.budget-add-container label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  flex: 1 1 200px;
+}
+
+.budget-message {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+/* ---------- budget card ---------- */
+.budget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.budget-name {
+  font-size: 20px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.budget-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.budget-actions button {
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+.budget-edit-name-row {
+  display: flex;
+  gap: 8px;
+}
+
+.budget-delete-window {
+  padding: 12px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.budget-delete-window p {
+  margin: 0 0 8px;
+  color: var(--text-h);
+}
+
+.budget-delete-window button {
+  margin-right: 8px;
+}
+
+.budget-delete-yes {
+  background: #dc2626 !important;
+  color: #fff !important;
+  border-color: #dc2626 !important;
+}
+
+.budget-balance {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-balance.negative {
+  color: #dc2626;
+}
+
+.budget-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.budget-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.budget-buttons button {
+  flex: 1;
+  color: #fff;
+  border: none;
+}
+
+.budget-debit {
+  background: #16a34a !important;
+}
+
+.budget-credit {
+  background: #dc2626 !important;
+}
+
+/* ---------- history ---------- */
+.budget-history-toggle {
+  align-self: flex-start;
+}
+
+.budget-history {
+  max-height: 260px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+.budget-history-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.op-debit,
+.op-credit {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.op-debit {
+  color: #16a34a;
+}
+
+.op-credit {
+  color: #dc2626;
+}
+
+.op-note {
+  overflow-wrap: anywhere;
+}
+
+.op-date {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  opacity: 0.7;
+}

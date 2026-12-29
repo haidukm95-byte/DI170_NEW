@@ -1,0 +1,12 @@
+{
+  "name": "budgets",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm install --include=dev --prefix client && npm run build --prefix client && npm install --omit=dev --prefix server",
+    "start": "npm start --prefix server"
+  }
+}

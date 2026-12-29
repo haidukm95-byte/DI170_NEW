@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+# real financial data: keep it out of git
+server/budgets.json
+server/budgets.json.tmp
+*.log
+# personal spec / notes
+script.txt
