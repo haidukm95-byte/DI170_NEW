@@ -6,6 +6,7 @@ client/dist/
 # real financial data: keep it out of git
 server/budgets.json
 server/budgets.json.tmp
+server/budgets.imported.json
 *.log
 # personal spec / notes
 script.txt
